@@ -1,0 +1,12 @@
+model/*
+__pycache__/*
+tmp
+output/
+output(old)/
+logger/
+output*
+MQTT/__pycache__/publisher.cpython-310.pyc
+MQTT/__pycache__/subscriber.cpython-310.pyc
+simulate/__pycache__/virtual.cpython-310.pyc
+dataset_record
+config.yaml

@@ -1,0 +1,366 @@
+model : google/gemma-3-4b-it
+=============== Simulation Result ===============
+Number of ambulances : 1
+ambulance id : 1000
+travel time : 100.5
+
+Number of vehicles : 451
+Vehicle's total waiting time : 15783.0
+Avg waiting time : 34.99556541019955
+
+Total Simulate time : 375.5
+==================================================
+
+
+model : google/gemma-3-12b-it
+=============== Simulation Result ===============
+Number of ambulances : 1
+ambulance id : 1000
+travel time : 90.5
+
+Number of vehicles : 451
+Vehicle's total waiting time : 16817.5
+Avg waiting time : 37.289356984478935
+
+Total Simulate time : 330.5
+==================================================
+
+
+No model support
+=============== Simulation Result ===============
+Number of ambulances : 1
+ambulance id : 1000
+travel time : 225.5
+
+Number of vehicles : 451
+Vehicle's total waiting time : 14988.0
+Avg waiting time : 33.23281596452328
+
+Total Simulate time : 330.5
+==================================================
+
+model : google/gemma-3-4b-it
+map : hospital
+=============== Simulation Result ===============
+Number of ambulances : 4
+ambulance id : 284
+travel time : 145.5
+ambulance id : 608
+travel time : 100.5
+ambulance id : 1063
+travel time : 675.5
+ambulance id : 1513
+travel time : 1286.0
+
+Number of vehicles : 2500
+Vehicle's total waiting time : 101616.0
+Avg waiting time : 40.6464
+
+Total Simulate time : 4166.5
+==================================================
+
+No model support
+map : hospital
+=============== Simulation Result ===============
+Number of ambulances : 5
+ambulance id : 284
+travel time : 190.5
+ambulance id : 608
+travel time : 100.5
+ambulance id : 1063
+travel time : 205.5
+ambulance id : 1513
+travel time : 885.5
+ambulance id : 2176
+travel time : 783.5
+
+Number of vehicles : 2500
+Vehicle's total waiting time : 99452.5
+Avg waiting time : 39.781
+
+Total Simulate time : 3810.5
+==================================================
+
+CPA Support
+map : hospital
+=============== Simulation Result ===============
+Number of ambulances : 5
+ambulance id : 284
+travel time : 120.5
+
+ambulance id : 608
+travel time : 100.5
+
+ambulance id : 1063
+travel time : 225.5
+
+ambulance id : 1513
+travel time : 980.5
+
+ambulance id : 2176
+travel time : 643.5
+
+Number of vehicles : 2500
+Vehicle's total waiting time : 95283.0
+Avg waiting time : 38.1132
+
+Total Simulate time : 3417.5
+==================================================
+This approach logically addresses the congestion by identifying the key lane causing the blockage and proposing a sequence of actions to clear the path for the ambulance.
+/home/w2cnlab/hsien/myreseach/ETA-LLM/simulate/virtual.py:671: UserWarning: Call to deprecated function getAllProgramLogics, use getCompleteRedYellowGreenDefinition instead.
+  logic = traci.trafficlight.getCompleteRedYellowGreenDefinition(tls_id)[0]
+[ERROR]Parse Decision Failed : Extra data: line 22 column 1 (char 398), 
+{
+  "8": {
+    "signal_change": {
+      "action": "ForceGreen",
+      "reason": "Red with preemption; ETA < remaining signal time. Forcing green for emergency passage."
+    }
+  },
+  "10": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "Already green."
+    }
+  },
+  "14": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "Already green."
+    }
+  }
+}
+```
+
+To compute the ETA for intersection "8", we need to divide the distance by the current speed. However, in this case, since the speed is very low (0.039), the ETA will be relatively large. 
+
+For intersection "8", given that the tls_state is red and has_preemption_support is true, we compare the ETA to the remaining_signal_time. If the ETA is larger than the remaining_signal_time, we should keep the current signal. However, since the speed is very low, the ETA is relatively large, but we still consider the case when the ETA is smaller than the remaining signal time due to the nature of the given speed, thus we force green. But given that the current speed is close to 0, we treat the ETA as very large. 
+
+For intersections "10" and "14", since their tls_state is green, we keep the current signal.
+Traceback (most recent call last):
+  File "/home/w2cnlab/anaconda3/envs/collm/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/w2cnlab/anaconda3/envs/collm/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/w2cnlab/hsien/myreseach/ETA-LLM/simulate/virtual.py", line 1007, in <module>
+    run()
+  File "/home/w2cnlab/hsien/myreseach/ETA-LLM/simulate/virtual.py", line 988, in run
+    llm_switch_phase_to_allow_emergency(sr, veh_id) # LLM Case
+  File "/home/w2cnlab/hsien/myreseach/ETA-LLM/simulate/virtual.py", line 777, in llm_switch_phase_to_allow_emergency
+    prompt, decisions = llm_signal_decision(traffic_ctx)
+  File "/home/w2cnlab/hsien/myreseach/ETA-LLM/simulate/virtual.py", line 703, in llm_signal_decision
+    sc = decisions[tls_id]["signal_change"]
+KeyError: 'signal_change'
+
+
+
+
+Okay, let me try to work through this step by step. So, the user wants me to determine whether the traffic signal at intersection ID 27 needs to be changed based on the given information.
+
+First, I need to check the decision rules. The emergency vehicle is present with a current speed of 16.268 m/s. The intersection info shows that the distance is 298.633 meters. Let me calculate the ETA. ETA is distance divided by current speed. So 298.633 / 16.268. Let me do that calculation. Let's see, 298 divided by 16 is approximately 18.6 seconds. The remaining signal time is 28.5 seconds, which is the time until the red light changes to green.
+
+Since the traffic signal is currently red (tls_state: red) and the has_preemption_support is true, I don't need to worry about the preemption not supported rule. Next, check the ETA against the remaining signal time. The ETA is 298.633 / 16.268 ≈ 18.3 seconds. Wait, that's less than 28.5 seconds. That means the vehicle will arrive at the intersection before the signal turns green. So according to the rules, if the ETA is less than the remaining signal time, we should force green. Also, the current speed isn't very low (16.268 m/s is 58.5 km/h, which isn't low). The ETA is 18.3s, which is more than 8 seconds, so it's not immediate. So the decision here is to ForceGreen because the vehicle will arrive before the signal switch. 
+
+But wait, the example output uses "ForceGreen" or "KeepCurrent", so in this case, since the ETA is less than remaining time, the action is ForceGreen. The reason would be that the ETA is less than the remaining signal time, and preemption is supported. Let me double-check the rules. Yes, if the TLS state is red and ETA is less than remaining signal time, ForceGreen. Also, the downstream and upstream occupancy numbers are low here, but the problem statement didn't mention using occupancy in the decision rules except in the example. Wait, the example reason included downstream occupancy, but the actual decision rules don't mention that. Hmm, the example might have included that as part of their reasoning, but the rules don't specify using occupancy. So I should stick strictly to the decision rules provided. 
+
+So the main factors are preemption support is true, tls is red, ETA is less than remaining signal time (28.5s), and speed is not very low. Therefore, action is ForceGreen. The reason should state that the ETA is less than remaining signal time and preemption is enabled. Also, since the speed is not small, they didn't wait for the signal to change. So the final output for tls 27 is ForceGreen with that reason.
+</think>
+
+{
+    "27": {
+        "signal_change": {
+            "action": "ForceGreen",
+            "reason": "Red with preemption; ETA < remaining signal time. Forcing green for emergency passage."
+        }
+    }
+}
+[ERROR]Parse Decision Failed : Expecting value: line 1 column 1 (char 0), <think>
+Okay, let me start by understanding the problem. I need to determine whether to change the traffic signal for each intersection to help an emergency vehicle pass. The input gives me details about the emergency vehicle and each intersection.
+
+First, check if the emergency vehicle is present. It is, so we need to act. The vehicle's current speed is 16.112 m/s. Now, looking at the intersections_info array. There's one intersection with tls_id "27". Let's process that.
+
+The tls_state is red, which means we need to apply the rules for red signals. The first thing is to calculate the ETA. The formula is distance divided by speed. The distance is 136.449 meters. So 136.449 divided by 16.112 equals approximately 8.47 seconds. 
+
+Next, compare this ETA with the remaining_signal_time, which is 18.5 seconds. Since 8.47 is less than 18.5, that suggests the vehicle will arrive before the signal switches. Also, the current speed is not very low (16.112 m/s is about 58 km/h, which is reasonable). The has_preemption_support is true, so we can consider changing the signal.
+
+According to the rules, if tls_state is red and ETA is less than remaining_signal_time, we should ForceGreen. The reason would be that the vehicle's ETA is less than the remaining signal time. Also, the has_preemption_support is true, allowing the change. 
+
+I need to make sure that there's no other factors. Upstream and downstream occupancy rates are low (0.017 and 0.004, respectively), but the main factors here are the ETA and remaining time. 
+
+So the action should be ForceGreen with the reason that the ETA is less than the remaining signal time. No issue with preemption not supported here. 
+
+I should structure the JSON output correctly. The top-level key is "27", and inside it's the signal_change object with action and reason. Need to double-check the JSON syntax to avoid errors.
+</think>
+
+{
+    "27": {
+        "signal_change": {
+            "action": "ForceGreen",
+            "reason": "Red with preemption; ETA (8.47s) < remaining signal time (18.5s). Forcing green for emergency passage."
+        }
+    }
+}
+
+[ERROR]Parse Decision Failed : Extra data: line 7 column 1 (char 241), 
+{
+    "blocking_path": ["-406_0", "-366_0"],
+    "priority_order": ["-366_0", "-406_0"],
+    "recommendation": "Switch the signal for lane -366_0 to green first to clear its congestion, then the ambulance lane -406_0 should flow freely."
+}
+```
+
+[ERROR]Parse Decision Failed : Expecting ',' delimiter: line 4 column 269 (char 317), {
+    "is_stuck": true,
+    "trigger_cpa": true,
+    "reason": "The ambulance has zero speed and a waiting time of 6.0s, indicating it is stuck. The CPA that was run last time did not improve traffic flow: lane \"-395_0\" saw its occupancy rise from 0.6 to 0.645 (no decrease), while the only lane that decreased (\\"-357_0\\") cannot compensate for the overall lack of improvement. Thus a new CPA should be triggered."
+}
+
+[ERROR]Parse Decision Failed : Expecting value: line 1 column 1 (char 0), Error: Trying to set a tensor of shape torch.Size([151936, 4096]) in "weight" (which has shape torch.Size([151671, 4096])), this looks incorrect.
+
+
+
+[ERROR]Parse Decision Failed : Expecting value: line 1 column 1 (char 0), in an intelligent traffic signal control system, designed to assist emergency vehicles in passing through intersections safely and quickly.
+
+        You will be given a list of intersections, each with its own traffic signal state and context. For each intersection, please make decision:
+        - Whether the current traffic signal needs to be changed (signal_change).
+
+        Your output must follow this specification:
+        - Output should be in standard JSON format.
+        - The top-level keys must be exactly the TLS IDs (tls_id) provided in the input
+        - For each intersection, provide a signal_change object with two fields:
+            - action: one of the two values ONLY — "ForceGreen" or "KeepCurrent".
+            - reason: a concise explanation for your decision.
+        - For each intersection, include:
+            tls_id: {
+                "signal_change": {
+                    "action": "ForceGreen" | "KeepCurrent",
+                    "reason": "<concise explanation with numbers>"
+                }
+            }
+        - All fields must be valid and correctly formatted.
+        - If tls_state is green, the answer "ForceGreen" should not appear.
+        
+        Decision Rules you must follow:
+        - Compute ETA = distance / current_speed. If speed = 0, treat as "vehicle stopped" (ETA → very large).
+        - If has_preemption_support = false → KeepCurrent (reason: preemption not supported).
+        - If tls_state = green → KeepCurrent (reason: already green).
+        - If tls_state = red:
+            * If ETA < remaining_signal_time → ForceGreen (vehicle would arrive before current red ends).
+            * Else if ETA ≥ remaining_signal_time:
+                * If current_speed > 5.0 → KeepCurrent (vehicle is far and fast, signal will switch before arrival).
+                * Else if current_speed ≤ 5.0:
+                    - If this intersection is the first in the list (ith_idx = 0) → ForceGreen (vehicle is already close and slow).
+                    - Else if upstream_occupancy < 0.25 → KeepCurrent (no upstream congestion, vehicle can wait).
+                    - Else → ForceGreen (vehicle is stuck or congested).
+                * Otherwise → ForceGreen.
+        - If tls_state = yellow → KeepCurrent (reason: transitional state).
+        Input:
+        {
+  "emergency_vehicle_present": true,
+  "current_speed": 0.0,
+  "intersections_info": [
+    {
+      "upstream_occupancy": 0.581,
+      "downstream_occupancy": 0.323,
+      "distance": 51.108,
+      "tls_id": "14",
+      "tls_state": "green",
+      "remaining_signal_time": 19.0,
+      "has_preemption_support": true
+    },
+    {
+      "upstream_occupancy": 0.323,
+      "downstream_occupancy": 0.035,
+      "distance": 368.828,
+      "tls_id": "16",
+      "tls_state": "green",
+      "remaining_signal_time": 19.0,
+      "has_preemption_support": true
+    },
+    {
+      "upstream_occupancy": 0.035,
+      "downstream_occupancy": 0.0,
+      "distance": 700.748,
+      "tls_id": "3",
+      "tls_state": "red",
+      "remaining_signal_time": 19.0,
+      "has_preemption_support": true
+    },
+    {
+      "upstream_occupancy": 0.0,
+      "downstream_occupancy": 0.015,
+      "distance": 749.678,
+      "tls_id": "2",
+      "tls_state": "green",
+      "remaining_signal_time": 19.0,
+      "has_preemption_support": true
+    }
+  ]
+}
+        
+        Example Output (your result should follow this structure, but with new content):
+        {
+            tls_id1: {
+                "signal_change": {
+                    "action": "ForceGreen | KeepCurrent",
+                    "reason": "Red but ETA is larger than remaining siganl time and downstream occupany < 0.40. Keep current phase."
+                }
+            },
+            tls_id2: {
+                "signal_change": {
+                    "action": "ForceGreen | KeepCurrent",
+                    "reason": "Red with preemption; ETA < remaining signal time. Forcing green for emergency passage."
+                }
+            }
+        }
+        
+        Important: Output ONLY valid JSON. Do not include explanations or extra text outside the JSON object. The JSON should be in the form:
+{
+  "14": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "Already green; no change needed."
+    }
+  },
+  "16": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "Already green; no change needed."
+    }
+  },
+  "3": {
+    "signal_change": {
+      "action": "ForceGreen",
+      "reason": "Red, ETA large (vehicle stopped), upstream occupancy 0.035 < 0.25; keep current."
+    }
+  },
+  "2": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "Already green; no change needed."
+    }
+  }
+}
+
+
+[ERROR]Parse Decision Failed : Expecting value: line 1 column 1 (char 0), json
+{
+  "29": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "ETA (3.487) >= remaining_signal_time (41.0) and current_speed (8.679) > 5.0"
+    }
+  },
+  "15": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "ETA (42.192) >= remaining_signal_time (41.0) and upstream_occupancy (0.025) < 0.25"
+    }
+  },
+  "1": {
+    "signal_change": {
+      "action": "KeepCurrent",
+      "reason": "ETA (48.201) >= remaining_signal_time (41.0) and upstream_occupancy (0.192) < 0.25"
+    }
+  }
+}

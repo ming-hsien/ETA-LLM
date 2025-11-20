@@ -1,0 +1,2 @@
+netconvert --osm-files map_YM2MJ.osm  -o map.net.xml --tls.guess --tls.default-type actuated --remove-edges.isolated --keep-edges.by-vclass passenger
+python ../tools/randomTrips.py -n map.net.xml -o osm.rou.xml --route-file routes.rou.xml -b 0 -e 3600 --fringe-factor 100 --insertion-rate 3000 --validate --trip-attributes "type=\"car\""

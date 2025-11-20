@@ -1,0 +1,126 @@
+<edges>
+    <!-- 橫向道路 (左右連接) -->
+    <edge id="n00to01" from="n00" to="n01" numLanes="2" speed="13.9"/>
+    <edge id="n01to00" from="n01" to="n00" numLanes="2" speed="13.9"/>
+
+    <edge id="n01to02" from="n01" to="n02" numLanes="2" speed="13.9"/>
+    <edge id="n02to01" from="n02" to="n01" numLanes="2" speed="13.9"/>
+
+    <edge id="n02to03" from="n02" to="n03" numLanes="2" speed="13.9"/>
+    <edge id="n03to02" from="n03" to="n02" numLanes="2" speed="13.9"/>
+
+    <edge id="n10to11" from="n10" to="n11" numLanes="2" speed="13.9"/>
+    <edge id="n11to10" from="n11" to="n10" numLanes="2" speed="13.9"/>
+
+    <edge id="n11to12" from="n11" to="n12" numLanes="2" speed="13.9"/>
+    <edge id="n12to11" from="n12" to="n11" numLanes="2" speed="13.9"/>
+
+    <edge id="n12to13" from="n12" to="n13" numLanes="2" speed="13.9"/>
+    <edge id="n13to12" from="n13" to="n12" numLanes="2" speed="13.9"/>
+
+    <edge id="n20to21" from="n20" to="n21" numLanes="2" speed="13.9"/>
+    <edge id="n21to20" from="n21" to="n20" numLanes="2" speed="13.9"/>
+
+    <edge id="n21to22" from="n21" to="n22" numLanes="2" speed="13.9"/>
+    <edge id="n22to21" from="n22" to="n21" numLanes="2" speed="13.9"/>
+
+    <edge id="n22to23" from="n22" to="n23" numLanes="2" speed="13.9"/>
+    <edge id="n23to22" from="n23" to="n22" numLanes="2" speed="13.9"/>
+
+    <edge id="n30to31" from="n30" to="n31" numLanes="2" speed="13.9"/>
+    <edge id="n31to30" from="n31" to="n30" numLanes="2" speed="13.9"/>
+
+    <edge id="n31to32" from="n31" to="n32" numLanes="2" speed="13.9"/>
+    <edge id="n32to31" from="n32" to="n31" numLanes="2" speed="13.9"/>
+    
+    <edge id="n32to33" from="n32" to="n33" numLanes="2" speed="13.9"/>
+    <edge id="n33to32" from="n33" to="n32" numLanes="2" speed="13.9"/>
+
+    <!-- 橫向邊界-->
+    <edge id="from_ext_left_n00" from="ext_left_n00" to="n00" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_left_n00" from="n00" to="ext_left_n00" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_left_n10" from="ext_left_n10" to="n10" numLanes="2" speed="13.9"/>
+    <edge id="ext_left_n10" from="n10" to="ext_left_n10" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_left_n20" from="ext_left_n20" to="n20" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_left_n20" from="n20" to="ext_left_n20" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_left_n30" from="ext_left_n30" to="n30" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_left_n30" from="n30" to="ext_left_n30" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_right_n03" from="ext_right_n03" to="n03" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_right_n03" from="n03" to="ext_right_n03" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_right_n13" from="ext_right_n13" to="n13" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_right_n13" from="n13" to="ext_right_n13" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_right_n23" from="ext_right_n23" to="n23" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_right_n23" from="n23" to="ext_right_n23" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_right_n33" from="ext_right_n33" to="n33" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_right_n33" from="n33" to="ext_right_n33" numLanes="2" speed="13.9"/>
+
+
+    <!-- 縱向道路 (上下連接) -->
+    <edge id="n00to10" from="n00" to="n10" numLanes="2" speed="13.9"/>
+    <edge id="n10to00" from="n10" to="n00" numLanes="2" speed="13.9"/>
+
+    <edge id="n10to20" from="n10" to="n20" numLanes="2" speed="13.9"/>
+    <edge id="n20to10" from="n20" to="n10" numLanes="2" speed="13.9"/>
+
+    <edge id="n20to30" from="n20" to="n30" numLanes="2" speed="13.9"/>
+    <edge id="n30to20" from="n30" to="n20" numLanes="2" speed="13.9"/>
+
+    <edge id="n01to11" from="n01" to="n11" numLanes="2" speed="13.9"/>
+    <edge id="n11to01" from="n11" to="n01" numLanes="2" speed="13.9"/>
+
+    <edge id="n11to21" from="n11" to="n21" numLanes="2" speed="13.9"/>
+    <edge id="n21to11" from="n21" to="n11" numLanes="2" speed="13.9"/>
+
+    <edge id="n21to31" from="n21" to="n31" numLanes="2" speed="13.9"/>
+    <edge id="n31to21" from="n31" to="n21" numLanes="2" speed="13.9"/>
+
+    <edge id="n02to12" from="n02" to="n12" numLanes="2" speed="13.9"/>
+    <edge id="n12to02" from="n12" to="n02" numLanes="2" speed="13.9"/>
+
+    <edge id="n12to22" from="n12" to="n22" numLanes="2" speed="13.9"/>
+    <edge id="n22to12" from="n22" to="n12" numLanes="2" speed="13.9"/>
+
+    <edge id="n22to32" from="n22" to="n32" numLanes="2" speed="13.9"/>
+    <edge id="n32to22" from="n32" to="n22" numLanes="2" speed="13.9"/>
+
+    <edge id="n03to13" from="n03" to="n13" numLanes="2" speed="13.9"/>
+    <edge id="n13to03" from="n13" to="n03" numLanes="2" speed="13.9"/>
+
+    <edge id="n13to23" from="n13" to="n23" numLanes="2" speed="13.9"/>
+    <edge id="n23to13" from="n23" to="n13" numLanes="2" speed="13.9"/>
+
+    <edge id="n23to33" from="n23" to="n33" numLanes="2" speed="13.9"/>
+    <edge id="n33to23" from="n33" to="n23" numLanes="2" speed="13.9"/>
+
+    <!-- 縱向邊界-->
+    <edge id="from_ext_top_n00" from="ext_top_n00" to="n00" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_top_n00" from="n00" to="ext_top_n00" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_top_n01" from="ext_top_n01" to="n01" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_top_n01" from="n01" to="ext_top_n01" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_top_n02" from="ext_top_n02" to="n02" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_top_n02" from="n02" to="ext_top_n02" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_top_n03" from="ext_top_n03" to="n03" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_top_n03" from="n03" to="ext_top_n03" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_bottom_n30" from="ext_bottom_n30" to="n30" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_bottom_n30" from="n30" to="ext_bottom_n30" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_bottom_n31" from="ext_bottom_n31" to="n31" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_bottom_n31" from="n31" to="ext_bottom_n31" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_bottom_n32" from="ext_bottom_n32" to="n32" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_bottom_n32" from="n32" to="ext_bottom_n32" numLanes="2" speed="13.9"/>
+
+    <edge id="from_ext_bottom_n33" from="ext_bottom_n33" to="n33" numLanes="2" speed="13.9"/>
+    <edge id="to_ext_bottom_n33" from="n33" to="ext_bottom_n33" numLanes="2" speed="13.9"/>
+</edges>
