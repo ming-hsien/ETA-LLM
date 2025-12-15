@@ -26,3 +26,49 @@
 - `CPA Path Planning`
 
 ## Fine-tune Method
+在HPC上
+```bash
+python train.py
+```
+## Run Simulate
+建立一個config.yaml
+```json
+MQTT_BROKER:
+  IP: YOUR_BROKER_IP
+  port: 1883
+
+google_ai_studio_key: "YOUR_GOOGLE_AI_STUDIO_KEY"
+groq_api_key : "YOUR_GROQ_API_KEY"
+```
+
+### 可調參數:
+- simulate/virtual.py
+    - GREENSHIELDS : 是否需要用 Greenshields 模型計算車道佔用率
+    - SIMULATE_ON_MQTT : 虛擬端的車流資訊來源是否為實體端
+    - COMPENSATION : 是否需要維持實體端未送達的車輛速度 (SIMULATE_ON_MQTT=True才需要用到這個)
+    - model_name : 要使用的 LLM model，如果是用 `openai/gpt-oss-20b` or `gemma-3-27b-it`，記得要設定 config 的 api key，如果是用inference，記得要 run `llm_server.py`
+- simulate/physical.py
+    - Delay simulation config : 可以不用管這個
+    - NUM_VEHICLES : 本次模擬的總車輛數 (手動改)
+    - MOCK_PROBABILITY : MOCK 車輛比率 (Probabilistic Digital Twin)
+### 純跑虛擬端 (不跑Digital Twin)
+設定 `simulate/virtual.py` 的 `SIMULATE_ON_MQTT` 為 False
+```bash
+python -m simulate.virtual
+```
+### 跑 Digital Twin 版本
+設定 `simulate/virtual.py` 的 `SIMULATE_ON_MQTT` 為 True
+```bash
+python -m simulate.virtual
+```
+接著開實體端
+```bash
+python -m simulate.physical
+```
+
+### Run inference model
+fine-tune 後的 model 在 output_Qwen3-4B/checkpoint-30903，可以直接跑
+```bash
+./run_llm_server.sh
+```
+
