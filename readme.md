@@ -32,7 +32,7 @@ python train.py
 ```
 ## Run Simulate
 建立一個config.yaml
-```json
+```yaml
 MQTT_BROKER:
   IP: YOUR_BROKER_IP
   port: 1883
