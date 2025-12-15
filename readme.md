@@ -1,4 +1,5 @@
-# 基於大型語言模型之交通號誌協作控制決策與緊急救援場景應用研究
+# 基於大型語言模型的機率型5G數位孿生之緊急車輛號誌控制研究 (Probabilistic 5G Digital Twin for Emergency Vehicle Signal Control using Large Language Models)
+
 
 本系統為碩士論文研究實作，目標為提升緊急車輛（如救護車）在城市交通中的通行效率，結合 SUMO 交通模擬、MQTT 通訊與大型語言模型（LLM）推理能力，達成可擴展、可控且可追蹤的智慧號誌控制架構。
 
